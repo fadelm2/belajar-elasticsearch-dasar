@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.0
+    container_name: es-light
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - xpack.ml.enabled=false                # Matikan machine learning (hemat RAM)
+      - xpack.monitoring.collection.enabled=false
+      - ES_JAVA_OPTS=-Xms256m -Xmx256m        # HEAP super kecil
+    mem_limit: 1g
+    ports:
+      - "9200:9200"
+
