@@ -124,11 +124,11 @@ Content-Type: application/json
 }
 
 ### Create new Products 2
-POST  localhost:9200/products/_create/2
+POST  localhost:9200/products/_create/3
 Content-Type: application/json
 
 {
-  "name" : "Indomie Soto",
+  "name" : "Indomie Goreng",
   "price" : "3000"
 }
 
@@ -164,18 +164,23 @@ Content-Type: application/json
 ### get orders mapping
 GET http://localhost:9200/orders/_mapping
 
-### get customer khannedy
+### get customer Fadel
 GET http://localhost:9200/customers/_doc/fadel
 
+### get customer Fadel
+GET http://localhost:9200/customers/_source/fadel
 
-### get customer khannedy
+### Check Exist customer Fadel
+HEAD http://localhost:9200/customers/_source/fadel
+
+### get Product 1
 GET http://localhost:9200/products/_doc/1
 
 ### get customer notfound
 GET http://localhost:9200/customers/_doc/salah
 
 ### get products 1 and 2
-GET http://localhost:9200/products/_mget
+POST http://localhost:9200/products/_mget
 Content-Type: application/json
 
 {
@@ -183,3 +188,141 @@ Content-Type: application/json
     "1", "2"
   ]
 }
+
+### MultiGet orders and customers
+POST http://localhost:9200/_mget
+Content-Type: application/json
+
+{
+  "docs" : [
+    {
+      "_id": "1",
+      "_index": "orders"
+    },
+    {
+      "_id": "fadel",
+      "_index": "customers"
+    },
+    {
+      "_id": "3",
+      "_index": "products"
+    }
+  ]
+}
+
+
+
+### Search all products
+POST http://localhost:9200/products/_search
+Content-Type: application/json
+
+
+
+### Search all products page 1
+POST http://localhost:9200/products/_search?size=1&from=0
+Content-Type: application/json
+
+
+### Search all products page 2
+POST http://localhost:9200/products/_search?size=1&from=1
+Content-Type: application/json
+
+
+### Search all products sort by price
+POST http://localhost:9200/products/_search?sort=price:asc
+Content-Type: application/json
+
+
+### search all products sort by name
+POST http://localhost:9200/products/_search?sort=name:desc
+Content-Type: application/json
+
+
+### create product 3
+POST http://localhost:9200/products/_doc/6
+Content-Type: application/json
+
+{
+  "name" : "Pop Mie Rasa Bakso",
+  "price": 2500
+}
+
+### create product 4
+POST http://localhost:9200/products/_doc/4
+Content-Type: application/json
+
+{
+  "name" : "Samsung Galaxy S9+",
+  "price": 10000000
+}
+
+### create product 5
+POST http://localhost:9200/products/_doc/5
+Content-Type: application/json
+
+{
+  "name" : "Acer Predator XXI",
+  "price": 25000000
+}
+
+
+### get product 5
+GET http://localhost:9200/products/_doc/5
+
+### search all products
+POST http://localhost:9200/products/_search
+
+
+### update price for product 5
+POST http://localhost:9200/products/_update/5
+Content-Type: application/json
+
+{
+  "doc" : {
+    "price": 30000000
+  }
+}
+### insert customer spammer
+POST http://localhost:9200/customers/_create/spammer
+Content-Type: application/json
+
+{
+  "name" : "spammer",
+  "register_at" : "2023-10-10 00:00:00"
+}
+
+
+### search customer
+POST http://localhost:9200/customers/_search
+Content-Type: application/json
+
+
+### delete customer spammer
+DELETE http://localhost:9200/customers/_doc/1
+
+
+
+### bulk api
+POST http://localhost:9200/_bulk
+Content-Type: application/json
+
+< bulk.json
+
+
+####
+
+
+
+### delete customer JOKO
+GET http://localhost:9200/customers/_doc/Joko
+
+### delete customer JOKO
+GET http://localhost:9200/customers/_doc/budi
+
+
+### delete customer JOKO
+GET http://localhost:9200/customers/_doc/spammer
+
+### delete customer JOKO
+GET http://localhost:9200/products/_doc/1
+
