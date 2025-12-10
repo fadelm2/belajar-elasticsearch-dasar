@@ -298,7 +298,7 @@ Content-Type: application/json
 
 
 ### delete customer spammer
-DELETE http://localhost:9200/customers/_doc/1
+DELETE http://localhost:9200/customers/_doc/spammer
 
 
 
@@ -309,20 +309,18 @@ Content-Type: application/json
 < bulk.json
 
 
-####
 
 
-
-### delete customer JOKO
+### Get customer JOKO
 GET http://localhost:9200/customers/_doc/Joko
 
-### delete customer JOKO
+### Get customer budi
 GET http://localhost:9200/customers/_doc/budi
 
 
-### delete customer JOKO
+### Get customer  spammer
 GET http://localhost:9200/customers/_doc/spammer
 
-### delete customer JOKO
+### Get Products 1
 GET http://localhost:9200/products/_doc/1
 
