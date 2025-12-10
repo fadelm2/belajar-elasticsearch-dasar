@@ -7,10 +7,13 @@ services:
     environment:
       - discovery.type=single-node
       - xpack.security.enabled=false
-      - xpack.ml.enabled=false                # Matikan machine learning (hemat RAM)
-      - xpack.monitoring.collection.enabled=false
-      - ES_JAVA_OPTS=-Xms256m -Xmx256m        # HEAP super kecil
-    mem_limit: 1g
+      - ES_JAVA_OPTS=-Xms2g -Xmx2g
+      - ES_TMPDIR=/usr/share/elasticsearch/tmp
+    mem_limit: 4g
+
+    volumes:
+      - /home/averads/volume.docker/data:/usr/share/elasticsearch/data
+      - /home/averads/volume.docker/tmp:/usr/share/elasticsearch/tmp
+
     ports:
       - "9200:9200"
-
